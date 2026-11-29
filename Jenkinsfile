@@ -45,6 +45,8 @@ pipeline {
             steps {
                 echo 'Running Static Code Analysis with SonarQube'
 				withCredentials([string(credentialsId: 'sonartoken76', variable: 'sonarToken')]) {
+					withSonarQubeEnv(credentialsId: 'sonartoken76') {
+}
     
 }
             }
