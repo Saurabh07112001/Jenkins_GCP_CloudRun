@@ -111,10 +111,10 @@ pipeline {
 					withEnv(["GOOGLE_APPLICATION_CREDENTIALS=$gcpCred"]) {
 						sh '''
 							gcloud run deploy $SERVICE_NAME \
-							--image=$FULL_IMAGE_NAME
-							--region=$REGION
-							--platform=managed
-							--allow-unauthenticated
+							--image=$FULL_IMAGE_NAME \
+							--region=$REGION \
+							--platform=managed \
+							--allow-unauthenticated \
 							--port=8090 \
 							--memory=512Mi \
 							--quiet
