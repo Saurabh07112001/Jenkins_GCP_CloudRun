@@ -53,7 +53,7 @@ pipeline {
   								-Dsonar.sources=. \
   								-Dsonar.host.url=http://sonarqube-dind:9000 \
 								-Dsonar.java.binaries=target/classes \
-								--Dsonar.exclusions=**/*.html,**/*.js,**/*.css,**/*.ts,**/target/**,**/node_modules/** \
+								-Dsonar.exclusions=**/*.html,**/*.js,**/*.css,**/*.ts,**/target/**,**/node_modules/** \
   								-Dsonar.token=$sonarToken
 						'''
 						
