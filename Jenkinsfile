@@ -90,7 +90,7 @@ pipeline {
                 gcloud config set project $GCP_PROJECT_ID
                 
                 # 3. Authenticate Docker for Artifact Registry
-                gcloud auth configure-docker ${GCP_REGION}-docker.pkg.dev --quiet
+                gcloud auth configure-docker asia-south2-docker.pkg.dev --quiet
                 
                 # 4. Tag the locally built Docker image
                 docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${FULL_IMAGE_NAME}
