@@ -44,6 +44,9 @@ pipeline {
         stage('SonarQube Analysis'){
             steps {
                 echo 'Running Static Code Analysis with SonarQube'
+				withCredentials([string(credentialsId: 'sonartoken76', variable: 'sonarToken')]) {
+    
+}
             }
         }
         stage('Trivy FS Scan'){
