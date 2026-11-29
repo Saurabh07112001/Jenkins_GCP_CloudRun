@@ -74,6 +74,7 @@ pipeline {
 					sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
             }
         }
+		}
         stage('Trivy Security Scan'){
             steps {
                 echo 'Scanning Docker Image with Trivy'
