@@ -17,7 +17,7 @@ pipeline {
     stages {
         stage('Initialize Pipeline'){
             steps {
-                echo 'Initializing Pipeline ...'
+                echo 'Initializing Pipeline ...try'
         		sh 'echo "JAVA_HOME=$JAVA_HOME"'
         		sh 'echo "PATH=$PATH"'
         		sh 'ls -l $JAVA_HOME/bin/java || echo "java NOT FOUND at JAVA_HOME"'
