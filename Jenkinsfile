@@ -51,7 +51,7 @@ pipeline {
 								${SONAR_SCANNER_HOME}/bin/sonar-scanner \
   								-Dsonar.projectKey=jenkinsgcp \
   								-Dsonar.sources=. \
-  								-Dsonar.host.url=https://9000-cs-c300e5b4-682b-4e41-8ba6-4f0173263a22.cs-asia-southeast1-fork.cloudshell.dev \
+  								-Dsonar.host.url=http://sonarqube-dind:9000 \
 								-Dsonar.java.binaries=target/classes \
   								-Dsonar.token=$sonarToken
 						'''
