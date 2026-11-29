@@ -33,6 +33,6 @@ public class HelloWorldTest {
         this.mockMvc.perform(get("/"))
             .andDo(print())
             .andExpect(status().isOk())
-            .andExpect(content().string(containsString("Hello, welcome to iQuant YouTube Channel!")));
+            .andExpect(content().string(containsString("Hello, welcome Saurabh Singh, You have done it!")));
     }
 }
