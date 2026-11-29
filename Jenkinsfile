@@ -6,12 +6,13 @@ pipeline {
     }
     environment {
 		SONAR_SCANNER_HOME = tool 'sonar7'
-	IMAGE_NAME = "java-app"
+		IMAGE_NAME = "java-app"
         IMAGE_TAG = "${BUILD_NUMBER}"
-	GCP_PROJECT_ID = "focal-dock-440200-u5"
-	FULL_IMAGE_NAME = "us-docker.pkg.dev/${GCP_PROJECT_ID}/java-app-repo-02/${IMAGE_NAME}:${IMAGE_TAG}"
-	SERVICE_NAME = "java-app-service"
-	REGION = "us-central1"
+		GCP_PROJECT_ID = "concise-epsilon-300314"
+		ARTIFACT_REPO   = 'java-app-repo' 
+		FULL_IMAGE_NAME = "${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${ARTIFACT_REPO}/${IMAGE_NAME}:${IMAGE_TAG}"
+		SERVICE_NAME = "java-app-service"
+		REGION = "asia-south2"
     }
     stages {
         stage('Initialize Pipeline'){
@@ -78,7 +79,29 @@ pipeline {
 		}
 	stage('Authenticate with GCP, Tag & Push to Artifact Registry') {
             steps {
-		echo 'Authenticate with GCP, tag and Push Image to Artifact Registry'
+				echo 'Authenticate with GCP, tag and Push Image to Artifact Registry'
+				withCredentials([file(credentialsId: 'saurabhs', variable: 'gcpCred')]) {
+					withEnv(['"GOOGLE_APPLICATION_CREDENTIALS=$gcpCred"']) {
+						  sh '''
+                # 1. Authenticate gcloud CLI with the Service Account JSON key
+                gcloud auth activate-service-account --key-file=$GOOGLE_APPLICATION_CREDENTIALS
+                
+                # 2. Set the active GCP Project
+                gcloud config set project $GCP_PROJECT_ID
+                
+                # 3. Authenticate Docker for Artifact Registry
+                gcloud auth configure-docker ${GCP_REGION}-docker.pkg.dev --quiet
+                
+                # 4. Tag the locally built Docker image
+                docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${FULL_IMAGE_NAME}
+                
+                # 5. Push the image to your existing Artifact Registry repo
+                docker push ${FULL_IMAGE_NAME}
+                
+                echo "Image successfully pushed to ${FULL_IMAGE_NAME}"
+            '''
+		}
+		}
             }
         }
 	stage('Deploy to Cloud Run') {
