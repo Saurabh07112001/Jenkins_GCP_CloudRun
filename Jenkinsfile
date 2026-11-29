@@ -71,7 +71,7 @@ pipeline {
             steps {
                 echo 'Building the Java App Docker Image'
 				script{
-					sh docker build -t $(IMAGE_NAME):$(IMAGE_TAG) ."
+					sh "docker build -t $(IMAGE_NAME):$(IMAGE_TAG) ."
             }
         }
         stage('Trivy Security Scan'){
