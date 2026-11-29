@@ -81,7 +81,7 @@ pipeline {
             steps {
 				echo 'Authenticate with GCP, tag and Push Image to Artifact Registry'
 				withCredentials([file(credentialsId: 'saurabhs', variable: 'gcpCred')]) {
-					withEnv(['"GOOGLE_APPLICATION_CREDENTIALS=$gcpCred"']) {
+					withEnv(["GOOGLE_APPLICATION_CREDENTIALS=$gcpCred"]) {
 						  sh '''
                 # 1. Authenticate gcloud CLI with the Service Account JSON key
                 gcloud auth activate-service-account --key-file=$GOOGLE_APPLICATION_CREDENTIALS
