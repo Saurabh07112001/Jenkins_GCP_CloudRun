@@ -32,11 +32,13 @@ pipeline {
         stage('Maven Build'){
             steps {
                 echo 'Building Java App with Maven'
+				sh 'mvn clean package'
             }
         }
         stage('JUnit Test of Java App'){
             steps {
                 echo 'JUnit Testing'
+				sh 'Junit Testing'
             }
         }
         stage('SonarQube Analysis'){
