@@ -107,8 +107,22 @@ pipeline {
 	stage('Deploy to Cloud Run') {
 		steps {
 			echo 'Deploying Image to Google Cloud Run'
+			withCredentials([file(credentialsId: 'saurabhs', variable: 'gcpCred')]) {
+					withEnv(["GOOGLE_APPLICATION_CREDENTIALS=$gcpCred"]) {
+						sh '''
+							gcloud run deploy $SERVICE_NAME \
+							--image=
+							--region=
+							--platform=managed
+							--allow-unauthenticated
+							--port=8090 \
+							--memory=512Mi \
+							--quiet
+						'''
 				}
 			}
+		}
+	}
 	stage('Get Cloud Run Service URL') {
             steps {
 			echo 'Getting Cloud Run Service URL'
