@@ -38,7 +38,7 @@ pipeline {
         stage('JUnit Test of Java App'){
             steps {
                 echo 'JUnit Testing'
-				sh 'Junit Testing'
+				sh 'mvn test'
             }
         }
         stage('SonarQube Analysis'){
