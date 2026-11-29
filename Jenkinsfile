@@ -5,6 +5,7 @@ pipeline {
 	maven 'maven387'
     }
     environment {
+		SONAR_SCANNER_HOME = tool 'sonar7'
 	IMAGE_NAME = "java-app"
         IMAGE_TAG = "${BUILD_NUMBER}"
 	GCP_PROJECT_ID = "focal-dock-440200-u5"
@@ -46,6 +47,15 @@ pipeline {
                 echo 'Running Static Code Analysis with SonarQube'
 				withCredentials([string(credentialsId: 'sonartoken76', variable: 'sonarToken')]) {
 					withSonarQubeEnv('sonar') {
+						sh''' 
+								${SONAR_SCANNER_HOME}/bin/sonar-scanner \
+  								-Dsonar.projectKey=jenkinsgcp \
+  								-Dsonar.sources=. \
+  								-Dsonar.host.url=https://9000-cs-c300e5b4-682b-4e41-8ba6-4f0173263a22.cs-asia-southeast1-fork.cloudshell.dev \
+								-Dsonar.java.binaries=target/classes \
+  								-Dsonar.token=$sonarToken
+						'''
+						
 }
     
 }
