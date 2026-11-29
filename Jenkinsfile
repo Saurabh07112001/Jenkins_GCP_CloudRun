@@ -10,7 +10,7 @@ pipeline {
         IMAGE_TAG = "${BUILD_NUMBER}"
 		GCP_PROJECT_ID = "concise-epsilon-300314"
 		ARTIFACT_REPO   = 'java-app-repo' 
-		FULL_IMAGE_NAME = "${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${ARTIFACT_REPO}/${IMAGE_NAME}:${IMAGE_TAG}"
+		FULL_IMAGE_NAME = "asia-south2-docker.pkg.dev/${GCP_PROJECT_ID}/${ARTIFACT_REPO}/${IMAGE_NAME}:${IMAGE_TAG}"
 		SERVICE_NAME = "java-app-service"
 		REGION = "asia-south2"
     }
