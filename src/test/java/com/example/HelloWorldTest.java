@@ -25,7 +25,7 @@ public class HelloWorldTest {
     
     @Test
     public void testGetMessage() {
-        assertEquals("Hello, welcome to iQuant YouTube Channel!", app.getMessage());
+        assertEquals("Hello, welcome Saurabh Singh, You have done it!", app.getMessage());
     }
     
     @Test
